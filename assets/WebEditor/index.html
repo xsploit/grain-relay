@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Grain Relay</title>
+  <link rel="stylesheet" href="editor.css">
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <h1>GRAIN<span>RELAY</span></h1>
+    </div>
+    <nav class="page-tabs" aria-label="Editor view">
+      <button id="page-synth" type="button" aria-pressed="true"><span class="tab-led" aria-hidden="true"></span>SYNTH</button>
+      <button id="page-effects" type="button" aria-pressed="false"><span class="tab-led" aria-hidden="true"></span>FX</button>
+      <button id="page-modulation" type="button" aria-pressed="false"><span class="tab-led" aria-hidden="true"></span>MOD / ROUTING</button>
+    </nav>
+    <div class="preset-dock">
+      <div class="preset-window">
+        <span class="preset-caption">PRESET</span>
+        <select id="preset-select" aria-label="Preset" disabled><option value="">Working Patch</option></select>
+      </div>
+      <button id="preset-previous" type="button" aria-label="Previous preset" disabled>‹</button>
+      <button id="preset-next" type="button" aria-label="Next preset" disabled>›</button>
+      <details class="preset-file" id="preset-file">
+        <summary>File</summary>
+        <div class="preset-menu">
+          <button id="preset-open" type="button">Open VST3 preset…</button>
+          <button id="preset-save" type="button">Save preset as…</button>
+          <button id="preset-refreshPresets" type="button">Refresh preset list</button>
+          <button id="preset-working" type="button" disabled>Return to working patch</button>
+        </div>
+      </details>
+    </div>
+    <div id="source-bank" class="toolbar-controls"></div>
+    <button id="native" type="button" class="native-button" title="Switch to the native editor">Native</button>
+  </header>
+
+  <main id="surface" aria-label="Grain Relay editor">
+    <section id="synth-page" class="synth-grid" aria-label="Synth controls"></section>
+
+    <section id="rack-page" class="rack-grid" hidden aria-label="Effects">
+      <aside class="nav-pane" aria-label="Insert navigator">
+        <div class="bus-bar">
+          <span class="bus-tab bus-current">MAIN</span>
+          <span id="chain-count"></span>
+          <button id="active-only" type="button" aria-pressed="false">Active only</button>
+        </div>
+        <div id="nav-list" class="nav-list" aria-label="Signal chain overview"></div>
+      </aside>
+      <div class="chain-pane">
+        <div class="rack-rail" aria-hidden="true"></div>
+        <div id="chain" class="chain" aria-label="Ordered effects"></div>
+        <div class="rack-rail" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="modulation-page" hidden aria-label="Modulation and routing"></section>
+
+    <section id="mod-deck" class="mod-deck" aria-label="Modulators, envelopes and macros"></section>
+
+    <footer class="status-bar">
+      <p id="preset-current"></p>
+      <p id="editor-status" role="status"></p>
+    </footer>
+  </main>
+</body>
+</html>
